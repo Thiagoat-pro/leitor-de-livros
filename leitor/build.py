@@ -4,7 +4,8 @@
 import re,html,os,io,base64,json,gzip,hashlib
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRIVADO=os.environ.get('PRIVADO',RAIZ+'/../novels')
-VERSAO=9 # aumente a cada atualização de conteúdo ou visual
+NOME='1.3' # versão que aparece no app: 1.3, 1.4, 1.5...
+VERSAO=10 # contador interno, não aparece: aumente a cada atualização
 APP=6    # versionCode do APK mais novo
 os.chdir(PRIVADO)
 NOVELS=json.load(open('novels.json'))
@@ -49,7 +50,7 @@ for nv in NOVELS:
     indice.append(dict(id=nv['id'],t=nv['titulo'],sin=nv['sin'],tags=nv.get('tags',[]),vols=vols))
     est+=f'<a class="cartao" href="#n-{nv["id"]}" data-id="{nv["id"]}">{capa(nv)}<strong>{nv["titulo"]}</strong><small></small></a>'
 mod=open(RAIZ+'/leitor/modelo.html').read().replace('{{LOGO}}','data:image/jpeg;base64,'+base64.b64encode(open(RAIZ+'/leitor/logo.jpg','rb').read()).decode())
-def pagina(v,e,i,c): return mod.replace('{{VER}}',str(v)).replace('{{EST}}',e).replace('{{INDICE}}',json.dumps(i,ensure_ascii=False).replace('<','\\u003c')).replace('{{CAPS}}',c)
+def pagina(v,e,i,c): return mod.replace('{{VER}}',str(v)).replace('{{NOME}}',NOME).replace('{{EST}}',e).replace('{{INDICE}}',json.dumps(i,ensure_ascii=False).replace('<','\\u003c')).replace('{{CAPS}}',c)
 cheio=pagina(VERSAO,est,indice,caps)
 open('Leitor de Novels.html','w').write(cheio)
 open(RAIZ+'/index.html','w').write(pagina(0,'',[],''))
