@@ -4,8 +4,8 @@
 import re,html,os,io,base64,json,gzip,hashlib
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRIVADO=os.environ.get('PRIVADO',RAIZ+'/../novels')
-NOME='1.3' # versão que aparece no app: 1.3, 1.4, 1.5...
-VERSAO=10 # contador interno, não aparece: aumente a cada atualização
+NOME='1.4' # versão que aparece no app: 1.3, 1.4, 1.5...
+VERSAO=11 # contador interno, não aparece: aumente a cada atualização
 APP=6    # versionCode do APK mais novo
 os.chdir(PRIVADO)
 NOVELS=json.load(open('novels.json'))
