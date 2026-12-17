@@ -4,7 +4,7 @@
 import re,html,os,io,base64,json,gzip,hashlib
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRIVADO=os.environ.get('PRIVADO',RAIZ+'/../novels')
-VERSAO=6 # aumente a cada atualização de conteúdo ou visual
+VERSAO=7 # aumente a cada atualização de conteúdo ou visual
 APP=5    # versionCode do APK mais novo
 os.chdir(PRIVADO)
 NOVELS=json.load(open('novels.json'))
@@ -37,29 +37,22 @@ def corpo(ls,falas):
         elif l=='* * *': out.append('<hr>')
         else: out.append(f'<p>{inl(l)}</p>')
     flush();return '\n'.join(out)
-est='';arts='';pags=''
+est='';caps='';indice=[]
 for nv in NOVELS:
-    lista='';n=0;caps=[]
+    vols=[];n=0
     for vt,fs in nv['vols']:
-        lista+=f'<h3>{vt}</h3><ol start="{n+1}">'
-        txt='\n'.join(open(f).read().strip() for f in fs)
+        txt='\n'.join(open(f).read().strip() for f in fs);ts=[]
         for c in re.split(r'^# ',txt,flags=re.M)[1:]:
-            t,*ls=c.strip().split('\n');n+=1;i=f"{nv['id']}-{n}"
-            lista+=f'<li><a href="#{i}"><i>{n}</i><span>{t}</span></a></li>'
-            caps.append((i,n,t,corpo([x for x in ls if x.strip()],nv['falas'])))
-        lista+='</ol>'
-    k=capa(nv)
-    est+=f'<a class="cartao" href="#n-{nv["id"]}" data-id="{nv["id"]}" data-total="{n}">{k}<strong>{nv["titulo"]}</strong><small>{n} capítulos</small></a>'
-    pags+=f'<section class="novel" id="n-{nv["id"]}" data-id="{nv["id"]}" data-t="{nv["titulo"]}"><div class="topo">{k}<div><h1>{nv["titulo"]}</h1><a class="botao" href="#{caps[0][0]}">Começar a ler</a></div></div><p>{nv["sin"]}</p>{lista}</section>'
-    for k,(i,n,t,b) in enumerate(caps):
-        ant=f'<a href="#{caps[k-1][0]}">Anterior</a>' if k else f'<a href="#n-{nv["id"]}">Capítulos</a>'
-        pro=f'<a class="botao" href="#{caps[k+1][0]}">Próximo capítulo</a>' if k+1<len(caps) else f'<a class="botao" href="#n-{nv["id"]}">Voltar aos capítulos</a>'
-        arts+=f'<article id="{i}" data-novel="{nv["id"]}" data-t="{n}. {t}"><p class="num">Capítulo {n}</p><h1>{t}</h1>{b}<nav class="pe">{ant}{pro}</nav></article>'
+            t,*ls=c.strip().split('\n');n+=1;ts.append(t)
+            caps+=f'<script type="text/plain" data-cap="{nv["id"]}-{n}">{corpo([x for x in ls if x.strip()],nv["falas"])}</script>\n'
+        vols.append(dict(t=vt,caps=ts))
+    indice.append(dict(id=nv['id'],t=nv['titulo'],sin=nv['sin'],vols=vols))
+    est+=f'<a class="cartao" href="#n-{nv["id"]}" data-id="{nv["id"]}">{capa(nv)}<strong>{nv["titulo"]}</strong><small></small></a>'
 mod=open(RAIZ+'/leitor/modelo.html').read()
-def pagina(v,e,p,a): return mod.replace('{{VER}}',str(v)).replace('{{EST}}',e).replace('{{PAGS}}',p).replace('{{ARTS}}',a)
-cheio=pagina(VERSAO,est,pags,arts)
+def pagina(v,e,i,c): return mod.replace('{{VER}}',str(v)).replace('{{EST}}',e).replace('{{INDICE}}',json.dumps(i,ensure_ascii=False).replace('<','\\u003c')).replace('{{CAPS}}',c)
+cheio=pagina(VERSAO,est,indice,caps)
 open('Leitor de Novels.html','w').write(cheio)
-open(RAIZ+'/index.html','w').write(pagina(0,'','',''))
+open(RAIZ+'/index.html','w').write(pagina(0,'',[],''))
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 if not os.path.exists('conteudo.chave'):
     with open(os.open('conteudo.chave',os.O_CREAT|os.O_WRONLY,0o600),'w') as f: f.write(os.urandom(32).hex())
