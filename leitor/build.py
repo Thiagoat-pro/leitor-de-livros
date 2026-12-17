@@ -4,7 +4,7 @@
 import re,html,os,io,base64,json,gzip,hashlib
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRIVADO=os.environ.get('PRIVADO',RAIZ+'/../novels')
-VERSAO=7 # aumente a cada atualização de conteúdo ou visual
+VERSAO=8 # aumente a cada atualização de conteúdo ou visual
 APP=5    # versionCode do APK mais novo
 os.chdir(PRIVADO)
 NOVELS=json.load(open('novels.json'))
@@ -46,7 +46,7 @@ for nv in NOVELS:
             t,*ls=c.strip().split('\n');n+=1;ts.append(t)
             caps+=f'<script type="text/plain" data-cap="{nv["id"]}-{n}">{corpo([x for x in ls if x.strip()],nv["falas"])}</script>\n'
         vols.append(dict(t=vt,caps=ts))
-    indice.append(dict(id=nv['id'],t=nv['titulo'],sin=nv['sin'],vols=vols))
+    indice.append(dict(id=nv['id'],t=nv['titulo'],sin=nv['sin'],tags=nv.get('tags',[]),vols=vols))
     est+=f'<a class="cartao" href="#n-{nv["id"]}" data-id="{nv["id"]}">{capa(nv)}<strong>{nv["titulo"]}</strong><small></small></a>'
 mod=open(RAIZ+'/leitor/modelo.html').read()
 def pagina(v,e,i,c): return mod.replace('{{VER}}',str(v)).replace('{{EST}}',e).replace('{{INDICE}}',json.dumps(i,ensure_ascii=False).replace('<','\\u003c')).replace('{{CAPS}}',c)
