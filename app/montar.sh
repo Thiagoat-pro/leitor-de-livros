@@ -11,8 +11,8 @@ aapt package -f -M AndroidManifest.xml -S res -A assets -I "$J" -0 arsc -F out/a
 (cd out && aapt add a.apk classes.dex >/dev/null)
 zipalign -f 4 out/a.apk out/b.apk
 [ -f "$P/app/chave.jks" ] || { echo "Falta a chave de assinatura"; exit 1; }
-apksigner sign --ks "$P/app/chave.jks" --ks-pass file:"$P/app/chave.txt" --out "$P/Leitor de Novels 1.2.apk" out/b.apk
-apksigner verify --verbose --min-sdk-version 23 "$P/Leitor de Novels 1.2.apk" | head -5
-zipalign -c 4 "$P/Leitor de Novels 1.2.apk" && echo alinhado
-aapt dump badging "$P/Leitor de Novels 1.2.apk" | grep -E 'package|sdk|target|launch|label:|permission'
-unzip -l "$P/Leitor de Novels 1.2.apk"
+apksigner sign --ks "$P/app/chave.jks" --ks-pass file:"$P/app/chave.txt" --out "$P/Leitor de Novels 1.3.apk" out/b.apk
+apksigner verify --verbose --min-sdk-version 23 "$P/Leitor de Novels 1.3.apk" | head -5
+zipalign -c 4 "$P/Leitor de Novels 1.3.apk" && echo alinhado
+aapt dump badging "$P/Leitor de Novels 1.3.apk" | grep -E 'package|sdk|target|launch|label:|permission'
+unzip -l "$P/Leitor de Novels 1.3.apk"
