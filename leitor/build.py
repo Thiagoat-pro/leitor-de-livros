@@ -4,7 +4,7 @@
 import re,html,os,io,base64,json,gzip,hashlib
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRIVADO=os.environ.get('PRIVADO',RAIZ+'/../novels')
-VERSAO=5 # aumente a cada atualização de conteúdo ou visual
+VERSAO=6 # aumente a cada atualização de conteúdo ou visual
 APP=5    # versionCode do APK mais novo
 os.chdir(PRIVADO)
 NOVELS=json.load(open('novels.json'))

@@ -46,7 +46,7 @@ article{margin-top:5em}.js article{margin-top:0}.js article,.js #estante,.js .no
 html:not(.js) button,html:not(.js) #onde{display:none}
 </style><script>document.documentElement.className='js'</script></head><body>
 <header><div class="barra"><a id="volta" href="#estante">Estante</a><span id="onde"></span><button id="menos" aria-label="Diminuir letra">A−</button><button id="mais" aria-label="Aumentar letra">A+</button><button id="tema" aria-label="Mudar tema">Escuro</button></div><div id="prog"></div></header>
-<main><div id="estante"><h1>Minhas novels</h1><div class="grade" id="novels"></div><p id="vazia" hidden>Nenhuma novel por aqui ainda.</p><div id="livros" hidden><h1>Meus livros</h1><div class="grade"></div></div><p id="add" hidden><button id="importar">Abrir arquivo</button> <button id="buscar" hidden>Procurar atualização</button><br><small id="estado">Abra um livro em EPUB ou TXT. Ele fica guardado só neste celular.</small></p></div></main>
+<main><div id="estante"><h1>Minhas novels</h1><div class="grade" id="novels"></div><p id="vazia" hidden>Nenhuma novel por aqui ainda.</p><div id="livros" hidden><h1>Meus livros</h1><div class="grade"></div></div><p id="add" hidden><button id="importar">Abrir arquivo</button> <button id="buscar" hidden>Procurar atualização</button><br><small id="estado">Abra um livro em EPUB ou TXT. Ele fica guardado só neste celular.</small><br><small>Versão 0</small></p></div></main>
 <script>
 const $=i=>document.getElementById(i),R=document.documentElement;
 let S={f:19,t:'escuro',p:{}};try{S=Object.assign(S,JSON.parse((window.App?App.ler():localStorage.getItem('leitor'))||'{}'))}catch(e){}
