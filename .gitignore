@@ -1,0 +1,8 @@
+app/assets/
+app/out/
+*.apk
+*.idsig
+*.jks
+*.chave
+chave.txt
+__pycache__/

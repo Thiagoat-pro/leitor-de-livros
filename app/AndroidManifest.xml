@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.leitor.novels" android:versionCode="5" android:versionName="1.2">
+<uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<application android:label="Leitor de Novels" android:icon="@mipmap/icone" android:theme="@style/Tema" android:allowBackup="true" android:usesCleartextTraffic="false">
+<activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|fontScale">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity></application></manifest>
